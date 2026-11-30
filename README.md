@@ -1,5 +1,13 @@
 # CivilHub - Civil Engineering & Architectural Intelligence Platform
 
+![React Native](https://img.shields.io/badge/React_Native-0.74-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-51-000020?style=for-the-badge&logo=expo&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Gemini AI](https://img.shields.io/badge/Gemini-AI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+
 CivilHub is a comprehensive civil engineering, architectural planning, and building code compliance platform tailored for Bangladesh construction regulations (BNBC 2020, RAJUK, CDA, RDA, KDA). It combines automated regulatory feasibility analysis, architectural model exploration, detailed construction cost estimation, land tax calculations, and dual-mode expert consultations powered by Google Gemini and verified human engineers.
 
 ---
