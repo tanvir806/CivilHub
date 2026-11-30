@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.jpg" alt="CivilHub Banner" width="100%"></p>
+
 # CivilHub - Civil Engineering & Architectural Intelligence Platform
 
 ![React Native](https://img.shields.io/badge/React_Native-0.74-61DAFB?style=for-the-badge&logo=react&logoColor=white)
