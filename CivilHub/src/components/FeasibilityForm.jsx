@@ -86,17 +86,54 @@ function DropdownField({ label, value, options, onSelect, placeholder }) {
 // Visual result card shown after "Verify Feasibility" is pressed.
 function ResultCard({ result }) {
   const colorMap = {
-    success: { bg: "#ecfdf5", border: "#10b981", text: "#047857", icon: "checkmark-circle" },
-    warning: { bg: "#fffbeb", border: "#f59e0b", text: "#b45309", icon: "alert-circle" },
-    danger: { bg: "#fef2f2", border: "#ef4444", text: "#b91c1c", icon: "close-circle" },
+    success: {
+      bg: "#ecfdf5",
+      border: "#10b981",
+      text: "#047857",
+      bar: "#10b981",
+      track: "#d1fae5",
+      pillBg: "#d1fae5",
+      pillLabel: "COMPLIANT",
+      icon: "checkmark-circle",
+    },
+    warning: {
+      bg: "#fffbeb",
+      border: "#f59e0b",
+      text: "#b45309",
+      bar: "#f59e0b",
+      track: "#fef3c7",
+      pillBg: "#fef3c7",
+      pillLabel: "AT LIMIT",
+      icon: "alert-circle",
+    },
+    danger: {
+      bg: "#fef2f2",
+      border: "#ef4444",
+      text: "#b91c1c",
+      bar: "#ef4444",
+      track: "#fee2e2",
+      pillBg: "#fee2e2",
+      pillLabel: "EXCEEDS CAP",
+      icon: "close-circle",
+    },
   };
-  const c = colorMap[result.statusColor];
+  const c = colorMap[result.statusColor] || colorMap.success;
+
+  const targetStories = Number(result.targetStoriesCount) || 0;
+  const maxStories = Number(result.maxAllowedStoriesCount) || 1;
+  const rawPercent = Math.round((targetStories / maxStories) * 100);
+  const clampedPercent = Math.min(100, Math.max(0, rawPercent));
 
   return (
     <View style={[styles.resultCard, { backgroundColor: c.bg, borderColor: c.border }]}>
       <View style={styles.resultHeaderRow}>
-        <Ionicons name={c.icon} size={22} color={c.text} />
-        <Text style={[styles.resultStatus, { color: c.text }]}>{result.status}</Text>
+        <View style={styles.resultHeaderLeft}>
+          <Ionicons name={c.icon} size={22} color={c.text} />
+          <Text style={[styles.resultStatus, { color: c.text }]}>{result.status}</Text>
+        </View>
+        <View style={[styles.statusPill, { backgroundColor: c.pillBg, borderColor: c.border }]}>
+          <Text style={[styles.statusPillText, { color: c.text }]}>{c.pillLabel}</Text>
+        </View>
       </View>
 
       {result.authority && (
@@ -105,6 +142,26 @@ function ResultCard({ result }) {
           <Text style={styles.authorityBadgeText}>
             {result.authority.authorityName}
           </Text>
+        </View>
+      )}
+
+      {/* Allowable Height Utilization Progress Bar */}
+      {targetStories > 0 && (
+        <View style={styles.progressSection}>
+          <View style={styles.progressLabelRow}>
+            <Text style={styles.progressLabel}>Height Limit Utilization</Text>
+            <Text style={[styles.progressValue, { color: c.text }]}>
+              {targetStories} / {maxStories} storeys ({rawPercent}%)
+            </Text>
+          </View>
+          <View style={[styles.progressTrack, { backgroundColor: c.track }]}>
+            <View
+              style={[
+                styles.progressFill,
+                { width: `${clampedPercent}%`, backgroundColor: c.bar },
+              ]}
+            />
+          </View>
         </View>
       )}
 
@@ -499,12 +556,59 @@ const styles = StyleSheet.create({
   resultHeaderRow: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
     gap: 8,
+  },
+  resultHeaderLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    flex: 1,
   },
   resultStatus: {
     fontSize: 16,
     fontWeight: "800",
     marginLeft: 8,
+  },
+  statusPill: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  statusPillText: {
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 0.6,
+  },
+  progressSection: {
+    marginTop: 12,
+    marginBottom: 4,
+  },
+  progressLabelRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 6,
+  },
+  progressLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#475569",
+    textTransform: "uppercase",
+    letterSpacing: 0.4,
+  },
+  progressValue: {
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  progressTrack: {
+    height: 8,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  progressFill: {
+    height: "100%",
+    borderRadius: 999,
   },
   resultMessage: {
     fontSize: 13,
